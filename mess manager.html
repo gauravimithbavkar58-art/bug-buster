@@ -1,0 +1,630 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MessMaster - Smart Mess Management System</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; }
+        .fade-in { animation: fadeIn 0.5s ease-in; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+        .card-hover { transition: all 0.3s ease; }
+        .card-hover:hover { transform: translateY(-4px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1); }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-lg border-b-2 border-indigo-500">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-indigo-600 rounded-lg flex items-center justify-center">
+                        <span class="text-white font-bold text-lg">M</span>
+                    </div>
+                    <h1 class="text-2xl font-bold text-gray-800">MessMaster</h1>
+                </div>
+                <div class="flex space-x-4">
+                    <button onclick="showSection('dashboard')" class="nav-btn bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Dashboard</button>
+                    <button onclick="showSection('student')" class="nav-btn text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg transition-colors">Student Portal</button>
+                    <button onclick="showSection('manager')" class="nav-btn text-gray-600 hover:text-indigo-600 px-4 py-2 rounded-lg transition-colors">Manager Portal</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <div id="dashboard" class="section active">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <!-- Hero Section -->
+            <div class="text-center mb-12 fade-in">
+                <h2 class="text-4xl font-bold text-gray-800 mb-4">Smart Mess Management System</h2>
+                <p class="text-xl text-gray-600 max-w-3xl mx-auto">Streamline operations, reduce waste, ensure transparency, and eliminate manual errors with our comprehensive mess management solution.</p>
+            </div>
+
+            <!-- Key Metrics -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Active Students</p>
+                            <p class="text-3xl font-bold text-indigo-600" id="activeStudents">247</p>
+                        </div>
+                        <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">👥</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Today's Meals</p>
+                            <p class="text-3xl font-bold text-green-600" id="todayMeals">186</p>
+                        </div>
+                        <div class="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">🍽️</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Food Saved</p>
+                            <p class="text-3xl font-bold text-orange-600">23%</p>
+                        </div>
+                        <div class="w-12 h-12 bg-orange-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">♻️</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="bg-white rounded-xl p-6 shadow-lg card-hover">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-sm font-medium text-gray-600">Monthly Revenue</p>
+                            <p class="text-3xl font-bold text-purple-600">₹1.2L</p>
+                        </div>
+                        <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center">
+                            <span class="text-2xl">💰</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-blue-100 rounded-xl flex items-center justify-center mb-6">
+                        <span class="text-3xl">📱</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Digital Meal Planning</h3>
+                    <p class="text-gray-600">Students can pre-order meals, view menus, and manage their meal preferences digitally.</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-green-100 rounded-xl flex items-center justify-center mb-6">
+                        <span class="text-3xl">📊</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Real-time Analytics</h3>
+                    <p class="text-gray-600">Track consumption patterns, reduce waste, and optimize inventory management.</p>
+                </div>
+                <div class="bg-white rounded-xl p-8 shadow-lg card-hover">
+                    <div class="w-16 h-16 bg-purple-100 rounded-xl flex items-center justify-center mb-6">
+                        <span class="text-3xl">💳</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">Transparent Billing</h3>
+                    <p class="text-gray-600">Automated billing with detailed breakdowns and payment tracking for complete transparency.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Student Portal -->
+    <div id="student" class="section hidden">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Student Portal</h2>
+                
+                <!-- Student Info -->
+                <div class="bg-gradient-to-r from-indigo-500 to-purple-600 rounded-xl p-6 text-white mb-8">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <h3 class="text-xl font-semibold">Welcome, Rahul Sharma</h3>
+                            <p class="opacity-90">Roll No: 2021CS001 | Room: A-204</p>
+                        </div>
+                        <div class="text-right">
+                            <p class="text-sm opacity-90">Current Balance</p>
+                            <p class="text-2xl font-bold">₹2,450</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                    <!-- Meal Planning -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-gray-800">Today's Menu & Booking</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="font-semibold text-gray-800">Breakfast (7:00 - 9:00 AM)</h4>
+                                    <span class="text-green-600 font-medium">₹25</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Poha, Samosa, Tea/Coffee, Fruits</p>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox" class="meal-checkbox" data-meal="breakfast" data-price="25" checked>
+                                        <span class="text-sm">Book this meal</span>
+                                    </label>
+                                    <span class="text-xs text-gray-500">Booked by 89 students</span>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="font-semibold text-gray-800">Lunch (12:00 - 2:00 PM)</h4>
+                                    <span class="text-green-600 font-medium">₹45</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Dal, Rice, Roti, Sabzi, Salad, Pickle</p>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox" class="meal-checkbox" data-meal="lunch" data-price="45" checked>
+                                        <span class="text-sm">Book this meal</span>
+                                    </label>
+                                    <span class="text-xs text-gray-500">Booked by 156 students</span>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex items-center justify-between mb-3">
+                                    <h4 class="font-semibold text-gray-800">Dinner (7:00 - 9:00 PM)</h4>
+                                    <span class="text-green-600 font-medium">₹40</span>
+                                </div>
+                                <p class="text-gray-600 text-sm mb-3">Dal, Rice, Roti, Paneer Curry, Curd</p>
+                                <div class="flex items-center justify-between">
+                                    <label class="flex items-center space-x-2">
+                                        <input type="checkbox" class="meal-checkbox" data-meal="dinner" data-price="40">
+                                        <span class="text-sm">Book this meal</span>
+                                    </label>
+                                    <span class="text-xs text-gray-500">Booked by 142 students</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="bg-gray-50 rounded-lg p-4">
+                            <div class="flex justify-between items-center">
+                                <span class="font-medium">Today's Total:</span>
+                                <span class="text-xl font-bold text-indigo-600" id="dailyTotal">₹70</span>
+                            </div>
+                            <button onclick="confirmBooking()" class="w-full mt-3 bg-indigo-600 text-white py-2 rounded-lg hover:bg-indigo-700 transition-colors">Confirm Booking</button>
+                        </div>
+                    </div>
+
+                    <!-- Billing & History -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-gray-800">Billing & History</h3>
+                        
+                        <!-- Monthly Summary -->
+                        <div class="bg-blue-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-gray-800 mb-3">This Month's Summary</h4>
+                            <div class="grid grid-cols-2 gap-4 text-sm">
+                                <div>
+                                    <p class="text-gray-600">Total Meals</p>
+                                    <p class="font-semibold">67 meals</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Amount Spent</p>
+                                    <p class="font-semibold">₹2,340</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Avg per Meal</p>
+                                    <p class="font-semibold">₹35</p>
+                                </div>
+                                <div>
+                                    <p class="text-gray-600">Missed Meals</p>
+                                    <p class="font-semibold text-red-600">3 meals</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Recent Transactions -->
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Recent Transactions</h4>
+                            <div class="space-y-2">
+                                <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                    <div>
+                                        <p class="text-sm font-medium">Today - 3 meals</p>
+                                        <p class="text-xs text-gray-500">Breakfast, Lunch booked</p>
+                                    </div>
+                                    <span class="text-green-600 font-medium">-₹70</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                    <div>
+                                        <p class="text-sm font-medium">Yesterday - 2 meals</p>
+                                        <p class="text-xs text-gray-500">Lunch, Dinner</p>
+                                    </div>
+                                    <span class="text-green-600 font-medium">-₹85</span>
+                                </div>
+                                <div class="flex justify-between items-center py-2 border-b border-gray-100">
+                                    <div>
+                                        <p class="text-sm font-medium">Wallet Recharge</p>
+                                        <p class="text-xs text-gray-500">Online payment</p>
+                                    </div>
+                                    <span class="text-blue-600 font-medium">+₹1,000</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="space-y-3">
+                            <button onclick="showRechargeModal()" class="w-full bg-green-600 text-white py-3 rounded-lg hover:bg-green-700 transition-colors">Recharge Wallet</button>
+                            <button onclick="downloadBill()" class="w-full bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-700 transition-colors">Download Monthly Bill</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Manager Portal -->
+    <div id="manager" class="section hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div class="bg-white rounded-2xl shadow-xl p-8">
+                <h2 class="text-3xl font-bold text-gray-800 mb-8">Manager Portal</h2>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Menu Management -->
+                    <div class="lg:col-span-2 space-y-6">
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-2xl font-semibold text-gray-800">Menu Management</h3>
+                            <button onclick="addMenuItem()" class="bg-indigo-600 text-white px-4 py-2 rounded-lg hover:bg-indigo-700 transition-colors">Add Item</button>
+                        </div>
+                        
+                        <div class="space-y-4" id="menuItems">
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Tomorrow's Breakfast</h4>
+                                        <p class="text-sm text-gray-600">March 15, 2024</p>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-800 text-sm">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800 text-sm">Delete</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <p class="text-gray-600">Items:</p>
+                                        <p>Upma, Vada, Coffee/Tea</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600">Price: ₹30</p>
+                                        <p class="text-gray-600">Expected: 95 students</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="border border-gray-200 rounded-lg p-4">
+                                <div class="flex justify-between items-start mb-3">
+                                    <div>
+                                        <h4 class="font-semibold text-gray-800">Tomorrow's Lunch</h4>
+                                        <p class="text-sm text-gray-600">March 15, 2024</p>
+                                    </div>
+                                    <div class="flex space-x-2">
+                                        <button class="text-blue-600 hover:text-blue-800 text-sm">Edit</button>
+                                        <button class="text-red-600 hover:text-red-800 text-sm">Delete</button>
+                                    </div>
+                                </div>
+                                <div class="grid grid-cols-2 gap-4 text-sm">
+                                    <div>
+                                        <p class="text-gray-600">Items:</p>
+                                        <p>Rajma, Rice, Roti, Aloo Gobi</p>
+                                    </div>
+                                    <div>
+                                        <p class="text-gray-600">Price: ₹50</p>
+                                        <p class="text-gray-600">Expected: 168 students</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Inventory Management -->
+                        <div class="mt-8">
+                            <h3 class="text-2xl font-semibold text-gray-800 mb-4">Inventory Status</h3>
+                            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                                <div class="bg-red-50 border border-red-200 rounded-lg p-4">
+                                    <p class="text-sm text-red-600 font-medium">Low Stock</p>
+                                    <p class="text-lg font-bold text-red-800">Rice</p>
+                                    <p class="text-xs text-red-600">15kg remaining</p>
+                                </div>
+                                <div class="bg-yellow-50 border border-yellow-200 rounded-lg p-4">
+                                    <p class="text-sm text-yellow-600 font-medium">Medium Stock</p>
+                                    <p class="text-lg font-bold text-yellow-800">Dal</p>
+                                    <p class="text-xs text-yellow-600">45kg remaining</p>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <p class="text-sm text-green-600 font-medium">Good Stock</p>
+                                    <p class="text-lg font-bold text-green-800">Wheat</p>
+                                    <p class="text-xs text-green-600">120kg remaining</p>
+                                </div>
+                                <div class="bg-green-50 border border-green-200 rounded-lg p-4">
+                                    <p class="text-sm text-green-600 font-medium">Good Stock</p>
+                                    <p class="text-lg font-bold text-green-800">Oil</p>
+                                    <p class="text-xs text-green-600">25L remaining</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Analytics & Reports -->
+                    <div class="space-y-6">
+                        <h3 class="text-2xl font-semibold text-gray-800">Analytics</h3>
+                        
+                        <!-- Daily Stats -->
+                        <div class="bg-gradient-to-r from-blue-500 to-indigo-600 rounded-xl p-6 text-white">
+                            <h4 class="font-semibold mb-4">Today's Overview</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between">
+                                    <span>Breakfast served:</span>
+                                    <span class="font-bold">89/95</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Lunch bookings:</span>
+                                    <span class="font-bold">156</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Revenue today:</span>
+                                    <span class="font-bold">₹8,450</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>Food waste:</span>
+                                    <span class="font-bold text-green-300">2.1kg ↓</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Waste Reduction -->
+                        <div class="bg-green-50 rounded-lg p-4">
+                            <h4 class="font-semibold text-green-800 mb-3">Waste Reduction</h4>
+                            <div class="text-sm space-y-2">
+                                <div class="flex justify-between">
+                                    <span>This week:</span>
+                                    <span class="font-bold text-green-600">-18%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span>This month:</span>
+                                    <span class="font-bold text-green-600">-23%</span>
+                                </div>
+                                <p class="text-xs text-green-600 mt-2">Pre-booking system reduced waste by accurate demand forecasting</p>
+                            </div>
+                        </div>
+
+                        <!-- Quick Actions -->
+                        <div class="space-y-3">
+                            <button onclick="generateReport()" class="w-full bg-purple-600 text-white py-3 rounded-lg hover:bg-purple-700 transition-colors">Generate Report</button>
+                            <button onclick="sendNotification()" class="w-full bg-orange-600 text-white py-3 rounded-lg hover:bg-orange-700 transition-colors">Send Notification</button>
+                            <button onclick="updateInventory()" class="w-full bg-gray-600 text-white py-3 rounded-lg hover:bg-gray-700 transition-colors">Update Inventory</button>
+                        </div>
+
+                        <!-- Recent Activities -->
+                        <div>
+                            <h4 class="font-semibold text-gray-800 mb-3">Recent Activities</h4>
+                            <div class="space-y-2 text-sm">
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-green-500 rounded-full"></div>
+                                    <span>Menu updated for tomorrow</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-blue-500 rounded-full"></div>
+                                    <span>156 lunch bookings received</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-yellow-500 rounded-full"></div>
+                                    <span>Rice stock running low</span>
+                                </div>
+                                <div class="flex items-center space-x-2">
+                                    <div class="w-2 h-2 bg-purple-500 rounded-full"></div>
+                                    <span>Weekly report generated</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Recharge Modal -->
+    <div id="rechargeModal" class="fixed inset-0 bg-black bg-opacity-50 hidden flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl p-8 max-w-md w-full mx-4">
+            <h3 class="text-2xl font-bold text-gray-800 mb-6">Recharge Wallet</h3>
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Amount</label>
+                    <input type="number" id="rechargeAmount" placeholder="Enter amount" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-indigo-500 focus:border-transparent">
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="setRechargeAmount(500)" class="bg-gray-100 hover:bg-gray-200 py-2 rounded-lg text-sm">₹500</button>
+                    <button onclick="setRechargeAmount(1000)" class="bg-gray-100 hover:bg-gray-200 py-2 rounded-lg text-sm">₹1000</button>
+                    <button onclick="setRechargeAmount(2000)" class="bg-gray-100 hover:bg-gray-200 py-2 rounded-lg text-sm">₹2000</button>
+                </div>
+                <div class="flex space-x-4 mt-6">
+                    <button onclick="closeRechargeModal()" class="flex-1 bg-gray-300 text-gray-700 py-3 rounded-lg hover:bg-gray-400 transition-colors">Cancel</button>
+                    <button onclick="processRecharge()" class="flex-1 bg-indigo-600 text-white py-3 rounded-lg hover:bg-indigo-700 transition-colors">Recharge</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Navigation
+        function showSection(sectionName) {
+            // Hide all sections
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.add('hidden');
+                section.classList.remove('active');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionName).classList.remove('hidden');
+            document.getElementById(sectionName).classList.add('active');
+            
+            // Update navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-indigo-600', 'text-white');
+                btn.classList.add('text-gray-600');
+            });
+            
+            event.target.classList.add('bg-indigo-600', 'text-white');
+            event.target.classList.remove('text-gray-600');
+        }
+
+        // Student Portal Functions
+        function updateDailyTotal() {
+            let total = 0;
+            document.querySelectorAll('.meal-checkbox:checked').forEach(checkbox => {
+                total += parseInt(checkbox.dataset.price);
+            });
+            document.getElementById('dailyTotal').textContent = '₹' + total;
+        }
+
+        function confirmBooking() {
+            const checkedMeals = document.querySelectorAll('.meal-checkbox:checked');
+            if (checkedMeals.length === 0) {
+                alert('Please select at least one meal to book.');
+                return;
+            }
+            
+            let mealNames = [];
+            let totalCost = 0;
+            
+            checkedMeals.forEach(checkbox => {
+                mealNames.push(checkbox.dataset.meal);
+                totalCost += parseInt(checkbox.dataset.price);
+            });
+            
+            alert(`Booking confirmed!\nMeals: ${mealNames.join(', ')}\nTotal: ₹${totalCost}\n\nYour meals have been booked successfully.`);
+            
+            // Update metrics
+            const currentBalance = parseInt(document.querySelector('.text-2xl.font-bold').textContent.replace('₹', '').replace(',', ''));
+            const newBalance = currentBalance - totalCost;
+            document.querySelector('.text-2xl.font-bold').textContent = '₹' + newBalance.toLocaleString();
+        }
+
+        function showRechargeModal() {
+            document.getElementById('rechargeModal').classList.remove('hidden');
+        }
+
+        function closeRechargeModal() {
+            document.getElementById('rechargeModal').classList.add('hidden');
+            document.getElementById('rechargeAmount').value = '';
+        }
+
+        function setRechargeAmount(amount) {
+            document.getElementById('rechargeAmount').value = amount;
+        }
+
+        function processRecharge() {
+            const amount = document.getElementById('rechargeAmount').value;
+            if (!amount || amount <= 0) {
+                alert('Please enter a valid amount.');
+                return;
+            }
+            
+            // Simulate payment processing
+            alert(`Payment of ₹${amount} processed successfully!\nYour wallet will be updated shortly.`);
+            
+            // Update balance (simulation)
+            const currentBalance = parseInt(document.querySelector('.text-2xl.font-bold').textContent.replace('₹', '').replace(',', ''));
+            const newBalance = currentBalance + parseInt(amount);
+            document.querySelector('.text-2xl.font-bold').textContent = '₹' + newBalance.toLocaleString();
+            
+            closeRechargeModal();
+        }
+
+        function downloadBill() {
+            alert('Monthly bill downloaded successfully!\nCheck your downloads folder for the PDF.');
+        }
+
+        // Manager Portal Functions
+        function addMenuItem() {
+            const menuContainer = document.getElementById('menuItems');
+            const newItem = document.createElement('div');
+            newItem.className = 'border border-gray-200 rounded-lg p-4';
+            newItem.innerHTML = `
+                <div class="flex justify-between items-start mb-3">
+                    <div>
+                        <input type="text" placeholder="Meal name" class="font-semibold text-gray-800 border-b border-gray-300 bg-transparent">
+                        <input type="date" class="text-sm text-gray-600 block mt-1">
+                    </div>
+                    <div class="flex space-x-2">
+                        <button onclick="saveMenuItem(this)" class="text-green-600 hover:text-green-800 text-sm">Save</button>
+                        <button onclick="this.parentElement.parentElement.parentElement.remove()" class="text-red-600 hover:text-red-800 text-sm">Cancel</button>
+                    </div>
+                </div>
+                <div class="grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                        <p class="text-gray-600">Items:</p>
+                        <input type="text" placeholder="Enter menu items" class="w-full border-b border-gray-300 bg-transparent">
+                    </div>
+                    <div>
+                        <input type="number" placeholder="Price" class="text-gray-600 border-b border-gray-300 bg-transparent mb-2">
+                        <input type="number" placeholder="Expected students" class="text-gray-600 border-b border-gray-300 bg-transparent">
+                    </div>
+                </div>
+            `;
+            menuContainer.appendChild(newItem);
+        }
+
+        function saveMenuItem(button) {
+            alert('Menu item saved successfully!');
+            // Convert inputs to display text (simplified)
+            const container = button.closest('.border');
+            container.innerHTML = container.innerHTML.replace(/input/g, 'span').replace(/placeholder="/g, '').replace(/"/g, '');
+        }
+
+        function generateReport() {
+            alert('Comprehensive report generated!\n\n📊 Key Insights:\n• 23% reduction in food waste\n• 94% student satisfaction\n• ₹1.2L monthly revenue\n• 89% meal booking accuracy\n\nReport saved to dashboard.');
+        }
+
+        function sendNotification() {
+            const message = prompt('Enter notification message for students:');
+            if (message) {
+                alert(`Notification sent to all 247 students:\n"${message}"\n\nDelivered via app and SMS.`);
+            }
+        }
+
+        function updateInventory() {
+            alert('Inventory update form opened!\n\n📦 Quick Actions:\n• Add new stock\n• Update consumption\n• Set low-stock alerts\n• Generate purchase orders\n\nInventory management system activated.');
+        }
+
+        // Event Listeners
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add event listeners for meal checkboxes
+            document.querySelectorAll('.meal-checkbox').forEach(checkbox => {
+                checkbox.addEventListener('change', updateDailyTotal);
+            });
+            
+            // Initialize daily total
+            updateDailyTotal();
+            
+            // Simulate real-time updates
+            setInterval(() => {
+                const activeStudents = document.getElementById('activeStudents');
+                const todayMeals = document.getElementById('todayMeals');
+                
+                // Simulate small changes in numbers
+                if (Math.random() > 0.7) {
+                    const current = parseInt(activeStudents.textContent);
+                    activeStudents.textContent = current + (Math.random() > 0.5 ? 1 : -1);
+                }
+                
+                if (Math.random() > 0.8) {
+                    const current = parseInt(todayMeals.textContent);
+                    todayMeals.textContent = current + (Math.random() > 0.5 ? 1 : 0);
+                }
+            }, 5000);
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9807bf4584523cac',t:'MTc1ODEwMzEyOC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
